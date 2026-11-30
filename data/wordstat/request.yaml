@@ -1,0 +1,5 @@
+# Запрос на сбор Wordstat. Изменение этого файла в push запускает .github/workflows/wordstat.yml.
+# ids: [M01a7x, M05dx, R09x, R10x, R14x, R15x, R06x, R08x, R06y, R06z].
+seeds: docs/01-backlog/wordstat-seeds.yaml
+ids: [M04ix, B12x, S04x]
+request: 48   # увеличьте номер, чтобы перезапустить сбор

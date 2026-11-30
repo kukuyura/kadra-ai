@@ -1,0 +1,27 @@
+# A09 — справочный платный канал для tools/unit_economics.py: Директ (поиск) → заявка → оплата пакета.
+# Источник чисел — scripts/a09_finance.py (разделы 1–3, 7). Инструмент считает весь тест в поиск (как 04-marketing §4.3).
+# CPC здесь — КАССА с НДС 22 % (80 / 200 / 400 ₽ без НДС × 1,22), потому что инструмент делит test_budget (касса) на cpc.
+idea: A09
+name: "AX/GEO-пакет — справочно: Директ поиск → заявка → оплата (лестница 03-product, АУСН «доходы» 8 %)"
+test_budget: 50000
+horizon_months: 12
+
+funnel:
+  cpc: {low: 98, base: 244, high: 488}                     # ₽ касса = 80 / 200 / 400 без НДС × 1,22 (04-marketing §4.3); low = дешёвый клик
+  cr_click_to_lead: {low: 0.02, base: 0.03, high: 0.05}   # 04-marketing §4.2
+  cr_lead_to_paid: {low: 0.10, base: 0.15, high: 0.22}    # 00-brief K3, 04-marketing §3.2
+
+economics:
+  avg_check: {low: 16900, base: 21700, high: 24700}        # ₽ доход на оплатившего за 30 дн.: микс лестницы + доплата аудит→M (a09_finance §1)
+  gross_margin: {low: 0.755, base: 0.818, high: 0.842}     # после возвратов 10/5/3 %, себестоимости (Брендометр + LLM) и АУСН 8 % (a09_finance §9)
+  repeat_purchases_12m: {low: 0.06, base: 0.23, high: 0.42} # абонентка за 12 мес. в единицах чека: attach × доля M/L × Σ(1−churn)^i × 3 900 / чек
+
+fixed:
+  capex: 2050          # ₽: домен 600 + хостинг ноября 450 + Брендометр 1 000 (агенты 2 000 ₽/мес — портфель, вне проекта, ADR-0017)
+  opex_month: 2200     # ₽/мес base мес. 12: хостинг 450 + почта 150 + Postbox 50 + чекер (GenSearch/YandexGPT) ≈ 1 580
+
+growth:
+  monthly_paid_budget: 0     # после теста Директ не ведём: base CPC 200 > безубыточного 68–78 ₽ (a09_finance §7)
+  seo_start_month: 1         # SEO-заявки с мес. 1 (04-marketing §3.3, data/a09_seo_forecast.csv)
+  seo_leads_month1: 2.7      # base, заявок в мес. 1
+  seo_leads_growth: {low: 1.0, base: 1.10, high: 1.20}   # base: 2,7 → 8,3 заявки к мес. 12 = ×1,107/мес

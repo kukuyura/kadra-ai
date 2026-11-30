@@ -1,0 +1,44 @@
+/**
+ * Kadra AI — brand tokens (ADR-0029)
+ * Palette: black, white, silver gradient accents only.
+ * Text contrast must stay ≥ 4.5:1. Silver is for accents (buttons, lines), never body text.
+ */
+
+:root {
+  /* Core */
+  --kadra-black: #0a0a0a;
+  --kadra-white: #ffffff;
+  --kadra-off-white: #f5f5f5;
+  --kadra-muted: #6b6b6b;
+
+  /* Silver accent (gradient stops) */
+  --kadra-silver-light: #e8e8e8;
+  --kadra-silver: #c0c0c0;
+  --kadra-silver-mid: #a8a8a8;
+  --kadra-silver-dark: #8a8a8a;
+
+  --kadra-silver-gradient: linear-gradient(
+    135deg,
+    var(--kadra-silver-light) 0%,
+    var(--kadra-silver) 45%,
+    var(--kadra-silver-dark) 100%
+  );
+
+  /* Surfaces */
+  --kadra-bg: var(--kadra-white);
+  --kadra-fg: var(--kadra-black);
+  --kadra-border: #d4d4d4;
+
+  /* Interactive accents (not for long text) */
+  --kadra-accent: var(--kadra-silver);
+  --kadra-accent-strong: var(--kadra-silver-dark);
+
+  /* Typography */
+  --kadra-font-sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --kadra-font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+
+  /* Spacing rhythm */
+  --kadra-radius-sm: 6px;
+  --kadra-radius-md: 12px;
+  --kadra-radius-lg: 20px;
+}

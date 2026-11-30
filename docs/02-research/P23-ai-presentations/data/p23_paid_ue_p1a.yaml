@@ -1,0 +1,23 @@
+# Справочно для tools/unit_economics.py: Директ П1a «Заказ strict» → бриф (превью) → оплата, весь тест 50 000 ₽ в П1a.
+# Генерирует финансист (06-finance.md §6.1). CPC — С НДС (касса = CPC прогноза × 1,22), т.к. test_budget — касса.
+# low/base/high: для cpc low = дешёвый клик (opt), для конверсий/чека/маржи low = pess.
+idea: P23
+name: "P23 — справочно: Директ П1a (заказ strict), mix-чек, ветка А (физлица + Чеки ЮKassa)"
+test_budget: 50000
+horizon_months: 12
+funnel:
+  cpc: {low: 45.75, base: 66.86, high: 96.01}          # 37,5 / 54,8 / 78,7 ₽ без НДС × 1,22 (forecast.csv 2026-11-09)
+  cr_click_to_lead: {low: 0.12, base: 0.20, high: 0.30} # клик → бриф (04 §4.3)
+  cr_lead_to_paid: {low: 0.06, base: 0.10, high: 0.15}  # бриф → оплата (04 §3.2)
+economics:
+  avg_check: {low: 1800, base: 2150, high: 2500}        # mix, 03 §4.3
+  gross_margin: {low: 0.373, base: 0.768, high: 0.885}  # после LLM, картинок, рендера, эквайринга, Чеков 1,22 %, возвратов и превью неплативших (06 §2.2)
+  repeat_purchases_12m: {low: 0.10, base: 0.25, high: 0.35}  # только повторы 90 дн. (консервативно)
+fixed:
+  capex: 5900
+  opex_month: 900
+growth:
+  monthly_paid_budget: 0
+  seo_start_month: 1
+  seo_leads_month1: 0
+  seo_leads_growth: 1.0

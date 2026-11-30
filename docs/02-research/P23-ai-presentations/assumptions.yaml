@@ -1,0 +1,181 @@
+# ВНИМАНИЕ: в funnel/seo low/base/high = pess/base/opt по смыслу сценария; для cpc «low» — дешёвый клик (оптимистичный).
+# Секции funnel / seo заполнены маркетологом (04-marketing.md, 2026-11-09); economics / fixed / tax / scenarios — финансист (06-finance.md).
+# Воспроизведение: python3 -I docs/02-research/P23-ai-presentations/scripts/p23_seo.py > docs/02-research/P23-ai-presentations/data/p23_seo_output.txt
+idea: P23
+name: "Презентация под ключ: делает ИИ, проверяем мы — 1 190 / 2 490 / 4 990 ₽, бесплатное превью до оплаты"
+test_budget: 50000          # ₽ касса с НДС 22 % (C2); на клики без НДС — 40 984 ₽
+horizon_months: 24
+
+funnel:
+  # Лид = бриф с полученным бесплатным превью (структура + 2 слайда), контакт обязателен.
+  cpc:                                       # ₽ БЕЗ НДС, ФАКТ прогноза Директа 2026-11-09 (forecast.csv, P23); low = объём 62 %, base = 85 %, high = 100 %
+    p1a_order_strict: {low: 37.5, base: 54.8, high: 78.7}   # на заказ / заказать / сделать на заказ / под ключ / срочно; 605 кл./мес
+    p1b_buy: {low: 30.9, base: 40.8, high: 57.5}            # купить презентацию; 938 кл./мес
+    p2_business: {low: 17.7, base: 21.2, high: 29.1}        # презентация компании / для инвестора / стартапа / КП; 1 079 кл./мес
+    p3_design_mixed: {low: 10.3, base: 11.9, high: 16.2}    # оформить презентацию; 1 445 кл./мес
+    not_bought: "презентация цена (мусор), дизайн презентаций, для защиты диплома и к ВКР (п. 10 ст. 7 38-ФЗ), генераторы"
+  cr_click_to_brief:                         # [оценка]
+    p1a: {low: 0.12, base: 0.20, high: 0.30}
+    p1b: {low: 0.06, base: 0.10, high: 0.15}
+    p2: {low: 0.04, base: 0.07, high: 0.10}
+    p3: {low: 0.04, base: 0.07, high: 0.10}
+  cr_brief_to_paid: {low: 0.06, base: 0.10, high: 0.15}   # превью → оплата [оценка]; меряется в волне 1
+  avg_check:                                 # ₽, 03-product §0 (тарифы + опции)
+    b2c: {low: 1290, base: 1490, high: 1690}
+    mix: {low: 1800, base: 2150, high: 2500}     # K1 / Директ П1: 55–60 % учёба, 30–35 % бизнес, 10 % питч
+    b2b: {low: 2800, base: 3500, high: 4200}
+  repeat_90d:
+    b2c: {low: 0.05, base: 0.10, high: 0.15}
+    mix: {low: 0.10, base: 0.25, high: 0.35}
+    b2b: {low: 0.10, base: 0.25, high: 0.40}
+  ltv90:                                     # = чек × (1 + повтор)
+    b2c: {low: 1354, base: 1639, high: 1943}
+    mix: {low: 1980, base: 2688, high: 3375}
+    b2b: {low: 3080, base: 4375, high: 5880}
+  variable_margin: {low: 0.84, base: 0.88, high: 0.91}   # эквайринг 2,8 % + Чеки ЮKassa 1,22 % + LLM 50–150 ₽ + возвраты ≤ 7 % [оценка]
+  preview_cost: {low: 10, base: 6, high: 3}               # ₽ за превью; low = дорогое
+  owner_minutes_per_order: 8                               # 03-product §0 п. 5 (ограничение мощности, не затраты)
+  c3_max_cpc_no_vat:                                       # CAC = LTV90; §4.3
+    p1a: {low: 12, base: 44, high: 124}
+    p1b: {low: 6, base: 22, high: 62}
+    p2: {low: 6, base: 25, high: 72}
+    p3: {low: 3, base: 9, high: 24}
+  required_click_to_paid_at_forecast_cpc: {p1a: 0.0249, p1b: 0.0185, p2: 0.0059, p3: 0.0089}   # base-CPC, base-LTV90
+  rsya_retarget: {cpc_no_vat: {low: 25, base: 15, high: 10}, cr_click_to_paid: {low: 0.01, base: 0.02, high: 0.035}}
+  vk_students: {cpc_no_vat: {low: 55, base: 35, high: 20}, cr_click_to_paid: {low: 0.002, base: 0.0056, high: 0.012}, note: "не используем: п. 10 ст. 7 38-ФЗ, C3 FAIL"}
+  vk_smb: {cpc_no_vat: {low: 90, base: 60, high: 40}, cr_click_to_paid: {low: 0.0018, base: 0.005, high: 0.012}}
+  test_plan_cash: {p1a: 20000, p1b: 8000, p2: 8000, p3: 4000, vk: 4000, rsya_retarget: 3000, reserve: 3000}
+  test_waves: {wave1: "15 000 ₽, 1–25.12.2026 (консьерж-MVP)", wave2: "35 000 ₽, 01.02–15.03.2027 (self-serve)", decision: "20.03.2027"}
+  test_expected:                              # весь план, §4.5
+    pess: {briefs: 54, paid: 4.2, cac: 11871, revenue_ltv90: 8703}
+    base: {briefs: 129, paid: 16.1, cac: 3097, revenue_ltv90: 45483}
+    opt: {briefs: 258, paid: 47.3, cac: 1057, revenue_ltv90: 169224}
+  test_pre_launch_cost: 1500   # ₽: домен 300–1 000 + превью на демо ≈ 500 [оценка]; хостинг/Tilda 300–600 ₽/мес
+  thresholds:
+    go_paid: 25                 # 03-product §8
+    stop_paid: 15
+    stop_briefs: "≤ 4 брифов на 50 кликов П1a"
+    stop_brief_to_paid: "≤ 2 оплат на 60 брифов"
+    stop_cpc_p1a_no_vat: 80
+    go_cac_total: 2000
+  search_capacity_clicks_month: {p1a: 605, p1b: 938, p2: 1079, p3: 1445}   # forecast.csv, объём 85 %
+
+seo:
+  start: "2026-12"
+  pages_total: 560            # блог 500 (волны 75/75/100/100/75/75, мес. 1–6) + 60 посадочных и инструментов
+  blog_split: {K1: 25, K2: 90, K3: 90, K4: 80, K4b: 20, K5: 80, K6: 40, K7: 75}
+  landings: {K1: 6, K1b: 1, K2: 42, K3: 8, K4_tools: 2, K5_tools: 1}
+  demand_month: {K1: 2820, K1b: 5321, K2: 15569, K3: 10886, K4: 120579, K4b: 250914, K5: 573430, K6: 5113, K7: 65091}
+  rate_per_page_by_age: {1: 7.1, 3: 10.0, 6: 12.0, 12: 15.0, 24: 17.5}   # base, benchmark-resumake.md
+  pess_multiplier: 0.7
+  opt_rate: "25 × зрелость 0,6→1,35"
+  cap_share_of_demand: {low: 0.10, base: 0.15, high: 0.20}
+  zero_click: {K1: 0.15, K1b: 0.20, K2: 0.35, K3: 0.35, K4: 0.50, K4b: 0.60, K5: 0.40, K6: 0.45, K7: 0.55}
+  demand_growth_yoy: {low: 0.0, base: 0.092, high: 0.20}
+  seasonality_edu: {1: 0.75, 2: 0.92, 3: 1.23, 4: 1.32, 5: 1.37, 6: 0.77, 7: 0.20, 8: 0.24, 9: 1.11, 10: 1.39, 11: 1.36, 12: 1.34}
+  seasonality_weight: {K1: 0.7, K1b: 0.8, K2: 0.3, other: 1.0}
+  visit_to_brief_base: {K1: 0.15, K1b: 0.08, K2: 0.03, K3: 0.04, K4: 0.010, K4b: 0.004, K5: 0.004, K6: 0.008, K7: 0.006}
+  visit_to_brief_multiplier: {low: 0.6, base: 1.0, high: 1.5}
+  visits: {m1: {low: 437, base: 747, high: 1832}, m6: {low: 3355, base: 5994, high: 16131}, m12: {low: 4516, base: 8469, high: 19731}, m24: {low: 5275, base: 11039, high: 25120}}
+  paid_orders: {year1: {low: 31.6, base: 155.3, high: 772.9}, m12: {low: 4.9, base: 24.9, high: 108.4}, m24: {low: 5.3, base: 30.4, high: 132.2}}
+  revenue_ltv90: {year1: {low: 64619, base: 427650, high: 2711976}, months24: {low: 166488, base: 1172171, high: 6705791}}
+  forecast_csv: data/p23_seo_forecast.csv
+
+# ======================================================================================================
+# Секции финансиста (06-finance.md, 2026-11-09). Модель: scripts/p23_finance.py → data/p23_finance_output.txt
+# Воспроизведение: python3 -I docs/02-research/P23-ai-presentations/scripts/p23_finance.py > docs/02-research/P23-ai-presentations/data/p23_finance_output.txt
+# Справочно (C3 платного канала): python3 tools/unit_economics.py docs/02-research/P23-ai-presentations/data/p23_paid_ue_p1a.yaml --mc 20000 --seed 42 (и _p2.yaml)
+# Календарь: мес. 0 = 11.2026 (capex), мес. 1 = 12.2026 (блог + волна 1 Директа), мес. 24 = 11.2028. Выручка без НДС (АУСН), расходы с НДС поставщика.
+# low/base/high ниже = pess/base/opt.
+economics:
+  branch_main: "А — физлица + онлайн-касса (ADR-0021); Б — только компании по счёту, справочно"
+  tiers:                                   # чек, ₽ / повтор 90 дн. — из funnel.avg_check и repeat_90d (04 §3.2)
+    b2c: {check: {low: 1290, base: 1490, high: 1690}, repeat_90d: {low: 0.05, base: 0.10, high: 0.15}}
+    mix: {check: {low: 1800, base: 2150, high: 2500}, repeat_90d: {low: 0.10, base: 0.25, high: 0.35}}
+    b2b: {check: {low: 2800, base: 3500, high: 4200}, repeat_90d: {low: 0.10, base: 0.25, high: 0.40}}
+  variable_per_paid_order:                 # ₽ с НДС, [оценка] по 03-product §4.3
+    llm_tokens_k: {b2c: 60, mix: 100, b2b: 150}                 # тыс. токенов: генерация + автопроверка + правки
+    token_price_rub_per_1k: {low: 1.2, base: 0.8, high: 0.4}    # YandexGPT 5.1 Pro: 0,40 (Хабр) … 1,20 (03) — сверить с прайсом
+    images: {b2c: 8, mix: 10, b2b: 12}
+    image_price_rub: {low: 4.0, base: 3.0, high: 2.0}           # YandexART — НЕ проверено (страница цен рендерится JS)
+    render_and_storage_rub: {low: 10, base: 5, high: 3}         # LibreOffice → PDF/PNG, Serverless Containers, хранение 30 дн.
+    result_base_rub: {b2c: 77, mix: 115, b2b: 161}              # LLM + картинки + рендер
+  free_preview:                            # превью (структура + 2 слайда) на КАЖДЫЙ бриф, лимиты 03 §4.3
+    limits: "вход VK ID / Яндекс ID / код на e-mail; ≤ 3 превью в сутки на аккаунт; читаем оглавление и первые N тыс. символов"
+    tokens_k: {low: 15, base: 10, high: 6}
+    images: 2
+    other_rub: {low: 2.0, base: 1.5, high: 1.0}                 # рендер + 4 письма Yandex Cloud Postbox
+    previews_per_brief: {low: 1.5, base: 1.25, high: 1.1}       # перегенерации и «бесплатный генератор» в рамках лимита
+    cost_per_brief_rub: {low: 42.0, base: 19.4, high: 8.1}
+    cost_per_paid_order_rub: {low: 700, base: 194, high: 54}    # ÷ бриф→оплата 6 / 10 / 15 %; у маркетолога было 6 ₽/бриф (04 §3.1)
+  free_tools_k4_rub_per_visit: 0.2         # «план презентации», «текст выступления»: 10 % визитов K4 × ≈2 ₽
+  acquiring: {low: 0.0342, base: 0.028, high: 0.028}           # ЮKassa 2,8 % (yookassa.ru/fees); pess — +НДС 22 % по 05-legal §6.4
+  cashbox:                                 # ADR-0021; «Чеки от ЮKassa» на АУСН подтверждены владельцем (работает с ЮKassa на АУСН)
+    cheki_yookassa_share_of_card_turnover: 0.0122               # 1 % + НДС 22 %
+    cloud_kassa_rub_month: 1500                                 # облачная касса банка (Точка), 05-legal §6.3
+    switch_rule: "на облачную кассу после 2 мес. подряд с оборотом по картам > 123 тыс. ₽ (1 500 / 1,22 %)"
+    result: {low: "Чеки весь горизонт", base: "Чеки весь горизонт (оборот ≤ 85 тыс. ₽/мес)", high: "облачная касса с мес. 4 (03.2027)"}
+  invoice_share_of_revenue: {b2c: 0.0, mix: 0.05, b2b: 0.30}    # оплата по счёту — без эквайринга и кассы [оценка]
+  refunds_share_of_revenue: {low: 0.10, base: 0.05, high: 0.03} # 03 §6.2: цель ≤ 5 %, стоп > 15 %
+  margin_all_in_first_order:              # после переменных, эквайринга, кассы, возвратов и превью неплативших
+    b2c: {low: 0.223, base: 0.728, high: 0.872}
+    mix: {low: 0.373, base: 0.768, high: 0.885}
+    b2b: {low: 0.533, base: 0.821, high: 0.908}
+  max_cac_paid_channel_rub:               # маржинальный LTV90 − превью на оплату: выше — канал в минус
+    b2c: {low: 337, base: 1213, high: 1703}
+    mix: {low: 808, base: 2113, high: 3006}
+    b2b: {low: 1710, base: 3638, high: 5362}
+
+fixed:                                     # только внешние платежи проекта (C7, ADR-0017: агенты 2 000 ₽/мес — портфельные, сюда не входят)
+  capex:                                   # мес. 0 (11.2026)
+    total: {low: 8900, base: 5900, high: 3300}
+    items_base: {domain_ru_1y: 400, mystery_shopping_kwork_avtor24: 3500, pipeline_debug_and_20_demo_cases: 2000}
+  opex_month:
+    hosting_yandex_cloud: {low: [1000, 1500], base: [600, 900], high: [400, 600]}   # мес. 1–6 / 7+ [оценка]
+    domain_renewal_m12_m24: {low: 900, base: 400, high: 300}
+    tilda: 0                               # не берём: блог 500 стр. с мес. 1 → статический сайт в Object Storage
+    rko_online_kassa: "РКО 0 ₽; касса — см. economics.cashbox"
+    sms: 0                                 # догоняющие касания — только e-mail и ретаргетинг
+  owner_time:                              # 03-product §5 (ограничение мощности, не затраты)
+    minutes_per_order: {b2c: 6.75, mix: 9.0, b2b: 13.6}
+    minutes_after_100_orders_sampled: {b2c: 3.55, mix: 7.1, b2b: 13.6}
+    hours_cap_month: 30
+    star_threshold_orders_month: "≈200 (100 % проверка) … 300 (выборка «Учёбы»)"
+    checker_rub_per_hour_above_cap: 1000   # самозанятый проверяющий → метка «*» [оценка]
+
+direct_after_test:
+  rule: "с мес. 5 (04.2027) работают только группы с маржинальным доходом на клик > 0 (CR × маржинальный LTV90 − превью − CPC × 1,22); объём = ёмкость прогноза × сезонность"
+  rsya_retarget_incrementality: 0.5        # после теста половина дожатых оплат случилась бы и без ретаргетинга [оценка]
+  per_click_rub:                           # ветка А
+    low: {P1a: -90.2, P1b: -67.2, P2: -31.4, P3: -19.0, R1: -23.0}     # → только SEO
+    base: {P1a: -24.5, P1b: -28.6, P2: -0.4, P3: -6.0, R1: 4.8}       # → только РСЯ-ретаргетинг
+    high: {P1a: 89.4, P1b: 29.9, P2: 58.9, P3: 13.0, R1: 41.3}        # → все группы на ёмкости
+
+tax:                                       # АУСН (C8, ADR-0012), нарастающим итогом в календарном году
+  recommended_object: "доходы 8 %"
+  by_year_branch_A:                        # налог «доходы 8 %» / «Д − Р 20 %, мин. 3 %», ₽
+    low: {2026: [281, 105], 2027: [5590, 2096], 2028: [6625, 4226]}
+    base: {2026: [1455, 546], 2027: [40359, 70621], 2028: [55541, 106577]}
+    high: {2026: [6434, 11034], 2027: [477127, 874298], 2028: [647170, 1181489]}
+  note: "объект общий для всего ИП — выбирается по портфелю; для P23 «Д − Р» выгоднее только в pess (≤ 3,5 тыс. ₽/год)"
+
+direct_test_finance:                       # 04 §4.5, ветка А
+  low: {paid: 4.2, cac: 11871, margin_income: 4090, result_vs_budget: -45910}
+  base: {paid: 16.1, cac: 3097, margin_income: 34746, result_vs_budget: -15254}
+  high: {paid: 47.3, cac: 1057, margin_income: 142635, result_vs_budget: 92635}
+  unit_economics_tool:                     # data/p23_paid_ue_*.yaml (весь бюджет в одну группу)
+    P1a: {cac: 3343, ltv12_margin: 2064, ltv_cac: 0.62, p_check_gt_cac: 0.07}
+    P2: {cac: 3694, ltv12_margin: 3592, ltv_cac: 0.97, p_check_gt_cac: 0.35}
+
+scenarios:                                 # ветка А, АУСН 8 %, ₽
+  low:  {orders_y1: 38, revenue_y1: 71832, revenue_y2: 101721, cash_m12: -49686, cash_m24: -33449, min_cash: -56194, op_plus_month: 5, payback_month: null}
+  base: {orders_y1: 209, revenue_y1: 478013, revenue_y2: 802980, cash_m12: 258103, cash_m24: 782222, min_cash: -7869, op_plus_month: 2, op_plus_stable_from: 4, payback_month: 4}
+  high: {orders_y1: 2017, revenue_y1: 5395517, revenue_y2: 9175762, cash_m12: 3422546, cash_m24: 9203371, min_cash: -3300, op_plus_month: 1, payback_month: 1, star_from_month: 5}
+  branch_B_reference:                      # только компании по счёту, касса 0 ₽
+    low: {cash_m24: -60014, payback_month: null}
+    base: {orders_y1: 57, revenue_y1: 198997, cash_m12: 84437, cash_m24: 322368, min_cash: -26226, payback_month: 7}
+    high: {cash_m24: 3490731, payback_month: 1}
+  must_be_true_base:                       # по одному параметру, остальное base
+    brief_to_paid_for_cash24_ge_0: 0.018
+    brief_to_paid_for_payback_le_12: 0.028
+    seo_traffic_multiplier_for_payback_le_12: 0.11

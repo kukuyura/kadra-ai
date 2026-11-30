@@ -1,0 +1,23 @@
+# Справочно для tools/unit_economics.py: Директ П2 «Бизнес-поводы» → бриф (превью) → оплата, весь тест 50 000 ₽ в П2.
+# Генерирует финансист (06-finance.md §6.1). CPC — С НДС (касса = CPC прогноза × 1,22), т.к. test_budget — касса.
+# low/base/high: для cpc low = дешёвый клик (opt), для конверсий/чека/маржи low = pess.
+idea: P23
+name: "P23 — справочно: Директ П2 (бизнес-поводы), b2b-чек, ветка А"
+test_budget: 50000
+horizon_months: 12
+funnel:
+  cpc: {low: 21.59, base: 25.86, high: 35.50}          # 17,7 / 21,2 / 29,1 ₽ без НДС × 1,22
+  cr_click_to_lead: {low: 0.04, base: 0.07, high: 0.10} # 04 §4.3
+  cr_lead_to_paid: {low: 0.06, base: 0.10, high: 0.15}  # бриф → оплата (04 §3.2)
+economics:
+  avg_check: {low: 2800, base: 3500, high: 4200}        # b2b, 04 §3.2
+  gross_margin: {low: 0.532, base: 0.821, high: 0.908}  # после LLM, картинок, рендера, эквайринга, Чеков 1,22 %, возвратов и превью неплативших (06 §2.2)
+  repeat_purchases_12m: {low: 0.10, base: 0.25, high: 0.40}  # только повторы 90 дн. (консервативно)
+fixed:
+  capex: 5900
+  opex_month: 900
+growth:
+  monthly_paid_budget: 0
+  seo_start_month: 1
+  seo_leads_month1: 0
+  seo_leads_growth: 1.0

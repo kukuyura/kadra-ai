@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" role="img" aria-label="Kadra AI">
+  <title>Kadra AI</title>
+  <g fill="none" stroke="#0A0A0A" stroke-width="7" stroke-linejoin="round">
+    <!-- Back frame -->
+    <rect x="38" y="28" width="78" height="104" rx="18" ry="18"/>
+    <!-- Front frame (offset left-up, overlapping) -->
+    <rect x="14" y="18" width="78" height="104" rx="18" ry="18"/>
+  </g>
+  <text
+    x="140"
+    y="98"
+    fill="#0A0A0A"
+    font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+    font-size="64"
+    font-weight="600"
+    letter-spacing="-0.02em"
+  >Kadra AI</text>
+</svg>

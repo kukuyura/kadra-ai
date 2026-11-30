@@ -1,0 +1,88 @@
+# Входные допущения для K2 (экономика платного канала) по идеям с прогнозом Директа.
+# CAC = CPC_base(объём 85, без НДС) × 1.22 (НДС 22%) / conv, где conv — конверсия клик → оплата [оценка].
+# value — средний чек или маржинальный доход с клиента за 90 дней (LTV90), ₽ [оценка, см. ideas-structured.md].
+# Типы воронок: direct — оплата онлайн без менеджера (1,5–3%); lead — заявка → продажа (0,6–1,2%);
+#               b2b — заявка → продажа с длинным циклом (0,4–0,6%); local — звонок/заявка в локальный прокат (2–3%).
+# Шкала K2 по value / CAC: < 1 → 1; 1–1.5 → 2; 1.5–3 → 3; 3–6 → 4; ≥ 6 → 5.
+ideas:
+  R01:  {value: 7000,   conv: 0.012, funnel: lead,   note: "пакет документов + настройка сайта 5–10 тыс. ₽"}
+  R18:  {value: 15000,  conv: 0.010, funnel: lead,   note: "пакет + сопровождение 3–5 тыс. ₽/мес, LTV90"}
+  R08:  {value: 6000,   conv: 0.012, funnel: lead,   note: "пакет документов + план эвакуации"}
+  R07:  {value: 7000,   conv: 0.012, funnel: lead,   note: "ППК 3–8 тыс. ₽ + подписка на журналы, LTV90"}
+  R16:  {value: 25000,  conv: 0.008, funnel: lead,   note: "регистрация ОПО под ключ"}
+  R06:  {value: 15000,  conv: 0.006, funnel: b2b,    note: "подписка на поиск тендеров 5 тыс. ₽/мес, LTV90"}
+  P14:  {value: 2500,   conv: 0.020, funnel: direct, note: "сайт-приглашение на свадьбу"}
+  S08a: {value: 3000,   conv: 0.020, funnel: direct, note: "персональная песня"}
+  S08e: {value: 2000,   conv: 0.020, funnel: direct, note: "постер со звёздной картой с печатью"}
+  S08c: {value: 3500,   conv: 0.020, funnel: direct, note: "именная книга с печатью"}
+  S08d: {value: 4000,   conv: 0.015, funnel: direct, note: "портрет на холсте"}
+  S05a: {value: 2500,   conv: 0.030, funnel: local,  note: "заказ проката инструмента; CPC по Москве выше"}
+  S05i: {value: 5000,   conv: 0.020, funnel: local,  note: "прокат платья/костюма"}
+  S05g: {value: 4000,   conv: 0.030, funnel: local,  note: "аренда PS5 на неделю–месяц"}
+  S05h: {value: 6000,   conv: 0.020, funnel: local,  note: "аренда фотобудки/проектора на событие"}
+  M04a: {value: 9000,   conv: 0.006, funnel: b2b,    note: "подписка на сбор отзывов 3 тыс. ₽/мес, LTV90"}
+  S01:  {value: 5000,   conv: 0.010, funnel: lead,   note: "комплект табличек для заведения"}
+  P02b: {value: 2500,   conv: 0.015, funnel: direct, note: "NFC-визитка (корп. заказы выше — не учтены)"}
+  S04a: {value: 240000, conv: 0.004, funnel: b2b,    note: "ретейнер агентства 80 тыс. ₽/мес × 3"}
+  S04b: {value: 180000, conv: 0.004, funnel: b2b,    note: "ретейнер агентства 60 тыс. ₽/мес × 3"}
+  # ---- v2 (2026-09-29): новые ниши и «!» владельца ----
+  S08f: {value: 5000,  conv: 0.020, funnel: direct, note: "книга из переписки с печатью"}
+  S08g: {value: 8000,  conv: 0.015, funnel: direct, note: "фильм о юбиляре"}
+  S08h: {value: 25000, conv: 0.010, funnel: lead,   note: "родословная: исследование + книга"}
+  S08i: {value: 3000,  conv: 0.020, funnel: direct, note: "именная газета"}
+  S08j: {value: 30000, conv: 0.004, funnel: b2b,    note: "годовой пакет поздравлений для HR, LTV90"}
+  S08k: {value: 4000,  conv: 0.020, funnel: direct, note: "детективный квест в подарок"}
+  P30:  {value: 3000,  conv: 0.015, funnel: direct, note: "отчёт о спросе на нишу"}
+  M01c: {value: 10000, conv: 0.010, funnel: lead,   note: "виджет CRM: внедрение + подписка"}
+  M01d: {value: 3000,  conv: 0.015, funnel: direct, note: "расширение hh.ru 1 тыс. ₽/мес × 3"}
+  M01e: {value: 4500,  conv: 0.015, funnel: direct, note: "аналитика Авито 1,5 тыс. ₽/мес × 3"}
+  M01f: {value: 2000,  conv: 0.020, funnel: direct, note: "плагин 152-ФЗ, год"}
+  M02a: {value: 60000, conv: 0.004, funnel: b2b,    note: "корпоративный челлендж"}
+  M02b: {value: 2000,  conv: 0.030, funnel: direct, note: "участие в виртуальном забеге с медалью"}
+  M02c: {value: 9000,  conv: 0.008, funnel: lead,   note: "организатор лиги 3 тыс. ₽/мес × 3"}
+  M03a: {value: 3000,  conv: 0.010, funnel: lead,   note: "TMA-запись 1 тыс. ₽/мес × 3"}
+  M03b: {value: 6000,  conv: 0.010, funnel: lead,   note: "магазин в Telegram 2 тыс. ₽/мес × 3"}
+  M03c: {value: 6000,  conv: 0.008, funnel: lead,   note: "лояльность в Telegram 2 тыс. ₽/мес × 3"}
+  M03d: {value: 6000,  conv: 0.010, funnel: lead,   note: "платный клуб, комиссия за 90 дней"}
+  M04b: {value: 9000,  conv: 0.008, funnel: lead,   note: "мониторинг конкурентов 3 тыс. ₽/мес × 3"}
+  M04c: {value: 7000,  conv: 0.010, funnel: lead,   note: "аудит рекламного кабинета"}
+  M04d: {value: 2000,  conv: 0.015, funnel: direct, note: "виджет отзывов, 90 дней"}
+  M04e: {value: 6000,  conv: 0.008, funnel: lead,   note: "карты лояльности 2 тыс. ₽/мес × 3"}
+  M04f: {value: 4500,  conv: 0.015, funnel: direct, note: "генератор креативов 1,5 тыс. ₽/мес × 3"}
+  M05b: {value: 10000, conv: 0.006, funnel: b2b,    note: "организатор стартов, комиссия за квартал"}
+  M05c: {value: 15000, conv: 0.004, funnel: b2b,    note: "клуб 5 тыс. ₽/мес × 3; клики в основном от игроков"}
+  M05d: {value: 3500,  conv: 0.020, funnel: direct, note: "программа подготовки к нормативам"}
+  M05e: {value: 3000,  conv: 0.010, funnel: lead,   note: "CRM тренера 1 тыс. ₽/мес × 3"}
+  G01:  {value: 6000,  conv: 0.008, funnel: lead,   note: "PlayRetro 2 тыс. ₽/мес × 3"}
+  G02:  {value: 30000, conv: 0.006, funnel: b2b,    note: "геймификация продаж 10 тыс. ₽/мес × 3"}
+  G03:  {value: 30000, conv: 0.005, funnel: b2b,    note: "онбординг, LTV90"}
+  G04:  {value: 6000,  conv: 0.010, funnel: lead,   note: "интерактив для мероприятий, 90 дней"}
+  G05:  {value: 25000, conv: 0.008, funnel: lead,   note: "квиз для корпоратива"}
+  G06:  {value: 1500,  conv: 0.020, funnel: direct, note: "годовой доступ для семьи"}
+  G07:  {value: 6000,  conv: 0.008, funnel: lead,   note: "геймификация лояльности 2 тыс. ₽/мес × 3"}
+  P19b: {value: 15000, conv: 0.006, funnel: b2b,    note: "запись для отдела продаж 5 тыс. ₽/мес × 3"}
+  P21b: {value: 15000, conv: 0.008, funnel: lead,   note: "вики на 10 мест, 90 дней"}
+  P16b: {value: 30000, conv: 0.005, funnel: b2b,    note: "soft skills для сотрудников"}
+  P17b: {value: 3000,  conv: 0.020, funnel: direct, note: "годовой доступ, платят родители"}
+  P11:  {value: 3000,  conv: 0.020, funnel: direct, note: "автонарезка 990 ₽/мес × 3"}
+  P18:  {value: 3000,  conv: 0.020, funnel: direct, note: "налоговый менеджер 1 тыс. ₽/мес × 3"}
+  P23:  {value: 1500,  conv: 0.020, funnel: direct, note: "ИИ-презентации 500 ₽/мес × 3"}
+  P07b: {value: 1200,  conv: 0.030, funnel: direct, note: "комиссия 15% с 2 бронирований по 4 тыс. ₽ за 90 дней"}
+  R14:  {value: 5000,  conv: 0.012, funnel: lead,   note: "электронные перевозочные документы: подключение + подписка"}
+  M01a: {value: 30000, conv: 0.008, funnel: lead,   note: "доработка/модуль 1С"}
+  # v3 — новые идеи (2026-10-06), прогноз Директа forecast-v3.xls
+  P31:  {value: 1800,   conv: 0.012, funnel: direct, note: "подписка 300–900 ₽/мес или 3–6 тыс. ₽/год; LTV90 ≈ 1,8 тыс. ₽ [оценка]"}
+  P32:  {value: 1500,   conv: 0.010, funnel: direct, note: "подписка 300–990 ₽/мес, LTV90"}
+  P33:  {value: 990,    conv: 0.010, funnel: direct, note: "freemium + годовой тариф ≈ 990 ₽"}
+  M01a1: {value: 25000, conv: 0.008, funnel: lead,   note: "модуль обмена с маркетплейсами 10–40 тыс. ₽"}
+  M01a2: {value: 9000,  conv: 0.008, funnel: lead,   note: "подписка ≈ 3 тыс. ₽/мес, LTV90"}
+  M01a3: {value: 10000, conv: 0.008, funnel: lead,   note: "5–20 тыс. ₽/квартал"}
+  M01a4: {value: 4500,  conv: 0.008, funnel: lead,   note: "1–3 тыс. ₽/мес, LTV90"}
+  M01a5: {value: 30000, conv: 0.006, funnel: b2b,    note: "отраслевое расширение УНФ 15–50 тыс. ₽"}
+  M01a6: {value: 20000, conv: 0.006, funnel: b2b,    note: "платёжный календарь 10–30 тыс. ₽"}
+  M01a7: {value: 25000, conv: 0.008, funnel: lead,   note: "модуль маркировки 15–40 тыс. ₽"}
+  M01a8: {value: 10000, conv: 0.008, funnel: lead,   note: "5–15 тыс. ₽"}
+  A02:  {value: 3000,   conv: 0.015, funnel: direct, note: "ИИ-кассир для самозанятых ≈ 990 ₽/мес, LTV90"}
+  A03:  {value: 4000,   conv: 0.015, funnel: direct, note: "отчёт по локации 3–5 тыс. ₽"}
+  A06:  {value: 30000,  conv: 0.005, funnel: b2b,    note: "ИИ-агенты для Битрикс24 ≈ 10 тыс. ₽/мес, LTV90"}
+  A09:  {value: 100000, conv: 0.004, funnel: b2b,    note: "MCP под ключ — проект 60–150 тыс. ₽ + поддержка"}
